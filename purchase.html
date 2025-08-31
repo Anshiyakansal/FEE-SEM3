@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Purchase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">📚 Bookstore</div>
+    <div class="nav">
+      <a href="home.html">Home</a>
+      <a href="index.html">My Library</a>
+      <a href="purchase.html" class="active">For Purchase</a>
+      <a href="cart.html">Cart</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <h1>Books Available for Purchase</h1>
+
+    <div class="book-grid">
+      <!-- Book 1 -->
+      <div class="book-card">
+        <img src="gatsby.jpeg" alt="The Great Gatsby">
+        <h3>The Great Gatsby</h3>
+        <button class="add-to-cart" onclick="addToCart('The Great Gatsby')">Add to Cart</button>
+      </div>
+
+      <!-- Book 2 -->
+      <div class="book-card">
+        <img src="frankenstein.jpg" alt="Frankenstein">
+        <h3>Frankenstein</h3>
+        <button class="add-to-cart" onclick="addToCart('Frankenstein')">Add to Cart</button>
+      </div>
+
+      <!-- Book 3 -->
+      <div class="book-card">
+        <img src="1984.jpg" alt="1984">
+        <h3>1984</h3>
+        <button class="add-to-cart" onclick="addToCart('1984')">Add to Cart</button>
+      </div>
+
+      <!-- Book 4 -->
+      <div class="book-card">
+        <img src="mockingbird.jpeg" alt="To Kill a Mockingbird">
+        <h3>To Kill a Mockingbird</h3>
+        <button class="add-to-cart" onclick="addToCart('To Kill a Mockingbird')">Add to Cart</button>
+      </div>
+
+      <!-- Book 5 -->
+      <div class="book-card">
+        <img src="harry potter.jpeg" alt="Harry Potter">
+        <h3>Harry Potter</h3>
+        <button class="add-to-cart" onclick="addToCart('Harry Potter')">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script for Cart -->
+  <script>
+    function addToCart(name) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name: name});
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " added to cart!");
+    }
+  </script>
+</body>
+</html>
